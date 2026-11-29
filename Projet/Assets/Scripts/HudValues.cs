@@ -41,7 +41,7 @@ public class HudValues : MonoBehaviour
         if (earthTime) earthTime.text = earth.label;
         if (elapsedShip) elapsedShip.text = new TimeInfo(_startShip, ship.seconds - _startShip).label;
 
-        var progress = Mathf.Clamp01(dest.distanceProgression);
+        var progress = Mathf.Clamp01(dest.timeProgression);
         if (progressFill) progressFill.fillAmount = progress;
         if (progressText) progressText.text = $"{progress * 100f:F2}%";
 
@@ -50,7 +50,7 @@ public class HudValues : MonoBehaviour
             var c = (float)_ship.SpeedInfo.Get(SpeedScale.Beta); 
             infoText.text =
                 c < 1 ? "No visible effect on the stars. You feel motionless." :
-                c < 10 ? "Earth drifts away. The stars slowly scroll past." :
+                c < 10 ? "Sun drifts away. The stars slowly scroll past." :
                 c < 30 ? "Aberration pushes the stars forward. Red stars turn orange and white." :
                 c < 85 ? "Aberration grows. At 50% the stars sit within 60° ahead. Colors shift to blue." :
                 c < 99 ? "Stars condense into a disc ahead. The ship clock lags Earth's clock." :

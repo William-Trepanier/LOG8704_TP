@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -10,6 +12,13 @@ public class RotationEffector : MonoBehaviour
     public float maxValue = 1f;
     public UnityEvent<float> onRotationChanged = new();
     [SerializeField] private int observedAngle;
+
+    [Header("Forced value")]
+    [Tooltip("Durée (s) du retour automatique du levier")]
+    public float forcedMoveDuration = 1f;
+    [Tooltip("Composants désactivés quand la valeur est forcée, pour que le joueur ne puisse plus saisir le levier. " +
+             "Si vide, les composants Oculus.Interaction de cet objet sont utilisés.")]
+    public List<Behaviour> grabComponents = new();
 
     private float _lastAngle;
     private float _effectiveMaxAngle;
@@ -27,6 +36,52 @@ public class RotationEffector : MonoBehaviour
 
         _lastAngle = GetAngle();
         onRotationChanged.Invoke(GetValueFromAngle(_lastAngle));
+    }
+
+    /// <summary>
+    /// Déplace le levier jusqu'à la position correspondant à la valeur et empêche le joueur de le saisir
+    /// </summary>
+    public void ForceValue(float value)
+    {
+        LockGrab();
+        StopAllCoroutines();
+        StartCoroutine(MoveTo(GetAngleFromValue(value)));
+    }
+
+    private void LockGrab()
+    {
+        if (grabComponents.Count == 0)
+        {
+            foreach (var component in GetComponents<Behaviour>())
+            {
+                var ns = component.GetType().Namespace;
+                if (ns != null && ns.StartsWith("Oculus.Interaction")) grabComponents.Add(component);
+            }
+        }
+
+        foreach (var component in grabComponents)
+            if (component) component.enabled = false;
+    }
+
+    private IEnumerator MoveTo(float targetAngle)
+    {
+        var start = transform.rotation;
+        var euler = transform.eulerAngles;
+        euler[observedAngle] = targetAngle;
+        var target = Quaternion.Euler(euler);
+
+        for (var t = 0f; t < forcedMoveDuration; t += Time.deltaTime)
+        {
+            transform.rotation = Quaternion.Slerp(start, target, Mathf.SmoothStep(0f, 1f, t / forcedMoveDuration));
+            yield return null;
+        }
+        transform.rotation = target;
+    }
+
+    private float GetAngleFromValue(float value)
+    {
+        var offset = (value - minValue) / (maxValue - minValue) * _effectiveMaxAngle;
+        return (offset + minAngle) % 360;
     }
 
     private float GetAngle()

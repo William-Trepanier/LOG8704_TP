@@ -16,6 +16,11 @@ namespace AI
         private bool _isPlaying;
         private bool _isWaitingToPlay;
 
+        /// <summary>
+        /// Vrai de l'appel à Play() jusqu'à la fin du dernier son (délais entre les sons inclus)
+        /// </summary>
+        public bool IsPlaying => _isPlaying;
+
         private void Start()
         {
 
@@ -31,6 +36,7 @@ namespace AI
 
         private void Update()
         {
+            if (!_isPlaying) return;
             if (_isWaitingToPlay || elements[_index].audioSource.isPlaying) return;
             
             _index++;

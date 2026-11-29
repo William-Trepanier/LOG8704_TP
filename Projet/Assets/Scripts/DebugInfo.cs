@@ -23,6 +23,8 @@ public class DebugInfo : MonoBehaviour
         label += $"Odometer : {_spaceShip.DistanceInfo.label}\n";
         label += $"Distance Remaining : {_spaceShip.DestinationInfo.distance.label}\n";
         label += $"Distance Progression : {_spaceShip.DestinationInfo.distanceProgression * 100:F2}%\n";
+        label += $"Trip : {_spaceShip.trip.Phase} x{_spaceShip.trip.MissionClockRate:F2}" +
+                 $"{(_spaceShip.trip.Autopilot ? " (autopilot)" : "")}\n";
         label += $"Arrival in : {_spaceShip.DestinationInfo.timeRemaining.label}\n";
         label += $"Ship Time : {_spaceShip.ShipTimeInfo.label}\n";
         label += $"Earth Time : {_spaceShip.EarthTimeInfo.label}";

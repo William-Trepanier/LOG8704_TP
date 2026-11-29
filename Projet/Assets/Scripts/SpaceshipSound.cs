@@ -15,7 +15,7 @@ public class SpaceShipSound : MonoBehaviour
 
     void Update()
     {
-        UpdatePitch(_spaceShip.throttle);
+        UpdatePitch(Mathf.Abs(_spaceShip.EngineThrottle));
     }
     
     /// <summary>

@@ -71,12 +71,12 @@ public struct DistanceInfo
     {
         return scale switch
         {
-            DistanceScale.Meters => $"{value:F4} m",
-            DistanceScale.Kilometers => $"{value:F4} km",
-            DistanceScale.LightSeconds => $"{value:F4} ls",
-            DistanceScale.AstronomicalUnits => $"{value:F4} au",
-            DistanceScale.LightYears => $"{value:F4} ly",
-            _ => $"{value:F4} pc"
+            DistanceScale.Meters => FrenchUI.Format($"{value:F4} m"),
+            DistanceScale.Kilometers => FrenchUI.Format($"{value:F4} km"),
+            DistanceScale.LightSeconds => FrenchUI.Format($"{value:F4} s.l."),
+            DistanceScale.AstronomicalUnits => FrenchUI.Format($"{value:F4} ua"),
+            DistanceScale.LightYears => FrenchUI.Format($"{value:F4} a.l."),
+            _ => FrenchUI.Format($"{value:F4} pc")
         };
     }
 }

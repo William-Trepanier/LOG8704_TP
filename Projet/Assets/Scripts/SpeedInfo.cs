@@ -74,10 +74,10 @@ public struct SpeedInfo
     {
         return speedScale switch
         {
-            SpeedScale.Meters => $"{value:F0} m/s",
-            SpeedScale.Kilometers => $"{value:F0} km/s",
-            SpeedScale.Beta => $"{value:F8} %",
-            _ => $"{value:G3} m/s until light speed"
+            SpeedScale.Meters => FrenchUI.Format($"{value:F0} m/s"),
+            SpeedScale.Kilometers => FrenchUI.Format($"{value:F0} km/s"),
+            SpeedScale.Beta => FrenchUI.Format($"{value:F8} %"),
+            _ => FrenchUI.Format($"Écart à c : {value:G3} m/s")
         };
     }
 }

@@ -25,9 +25,9 @@ public sealed class ThrottleOnboarding : MonoBehaviour
     [SerializeField, Min(0.05f)] private float _fadeDuration = 0.2f;
 
     [Header("Prompt")]
-    [SerializeField] private string _title = "GRAB THE THROTTLE";
-    [SerializeField] private string _grabHint = "Grip or pinch either handle";
-    [SerializeField] private string _moveHint = "Push forward / pull back";
+    [SerializeField] private string _title = "SAISISSEZ LA MANETTE";
+    [SerializeField] private string _grabHint = "Saisissez ou pincez une poignée";
+    [SerializeField] private string _moveHint = "Poussez vers l'avant ou tirez vers vous";
 
     public bool HasBeenGrabbed => _completed;
 
@@ -221,7 +221,7 @@ public sealed class ThrottleOnboarding : MonoBehaviour
         Image stripe = AddImage("Accent", _accent);
         stripe.rectTransform.sizeDelta = new Vector2(3f, 114f);
         stripe.rectTransform.anchoredPosition = new Vector2(-178f, 0f);
-        AddText("Section", "FLIGHT CONTROLS", 11f, _accent, 48f, FontStyles.Bold, 2.2f);
+        AddText("Section", "COMMANDES DE VOL", 11f, _accent, 48f, FontStyles.Bold, 2.2f);
         AddText("Title", _title, 23f, Color.white, 18f, FontStyles.Bold);
         AddText("Grab hint", _grabHint, 17f, new Color(0.77f, 0.86f, 0.9f), -14f);
         AddText("Movement hint", _moveHint, 17f, _accent, -43f);
@@ -246,6 +246,9 @@ public sealed class ThrottleOnboarding : MonoBehaviour
         text.font = _font;
         text.text = content;
         text.fontSize = size;
+        text.enableAutoSizing = true;
+        text.fontSizeMin = size * 0.8f;
+        text.fontSizeMax = size;
         text.fontStyle = style;
         text.color = color;
         text.characterSpacing = spacing;

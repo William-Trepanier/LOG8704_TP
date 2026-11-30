@@ -25,7 +25,7 @@ public class SpaceShipInfo : MonoBehaviour
     {
         distanceSun.text = _spaceShip.DistanceInfo.label;
         distanceProxima.text = _spaceShip.DestinationInfo.distance.label;
-        tripProgressText.text = $"{_spaceShip.trip.Progress * 100:F2}%";
+        tripProgressText.text = FrenchUI.Percent(_spaceShip.trip.Progress);
         UpdateProgressBar(_spaceShip.trip.Progress);
     }
     

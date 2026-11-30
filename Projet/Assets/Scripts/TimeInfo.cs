@@ -9,7 +9,7 @@ public class TimeInfo
     {
         this.seconds = seconds;
         var dateTimeOffset = DateTimeOffset.FromUnixTimeSeconds(Convert.ToInt64(seconds));
-        label = dateTimeOffset.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss");
+        label = dateTimeOffset.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss", FrenchUI.Culture);
     }
 
     public TimeInfo(double startTime, double duration)
@@ -25,8 +25,12 @@ public class TimeInfo
         var remaining = end - start.AddMonths(totalMonths);
 
         seconds = end.ToUnixTimeSeconds() - start.ToUnixTimeSeconds();
-        label =
-            $"{years}-{months}-{remaining.Days} {remaining.Hours}:{remaining.Minutes}:{remaining.Seconds}";
+        string clock = FrenchUI.Format($"{remaining.Hours:00}:{remaining.Minutes:00}:{remaining.Seconds:00}");
+        label = years > 0
+            ? FrenchUI.Format($"{years} {(years == 1 ? "an" : "ans")} {months} mois {remaining.Days} j {clock}")
+            : months > 0
+                ? FrenchUI.Format($"{months} mois {remaining.Days} j {clock}")
+                : FrenchUI.Format($"{remaining.Days} j {clock}");
     }
 
     public TimeInfo()

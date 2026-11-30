@@ -43,18 +43,18 @@ public class HudValues : MonoBehaviour
 
         var progress = Mathf.Clamp01(dest.timeProgression);
         if (progressFill) progressFill.fillAmount = progress;
-        if (progressText) progressText.text = $"{progress * 100f:F2}%";
+        if (progressText) progressText.text = FrenchUI.Percent(progress);
 
         if (infoText)
         {
             var c = (float)_ship.SpeedInfo.Get(SpeedScale.Beta); 
             infoText.text =
-                c < 1 ? "No visible effect on the stars. You feel motionless." :
-                c < 10 ? "Sun drifts away. The stars slowly scroll past." :
-                c < 30 ? "Aberration pushes the stars forward. Red stars turn orange and white." :
-                c < 85 ? "Aberration grows. At 50% the stars sit within 60° ahead. Colors shift to blue." :
-                c < 99 ? "Stars condense into a disc ahead. The ship clock lags Earth's clock." :
-                         "Stars leave the visible spectrum. Cosmic background radiation forms a bright disc.";
+                c < 1 ? "Aucun effet visible sur les étoiles. Vous semblez immobile." :
+                c < 10 ? "Le Soleil s'éloigne. Les étoiles défilent lentement." :
+                c < 30 ? "L'aberration concentre les étoiles vers l'avant. Les étoiles rouges deviennent orangées, puis blanches." :
+                c < 85 ? "L'aberration s'accentue. À 50 %, les étoiles se trouvent dans un cône de 60° à l'avant. Les couleurs virent au bleu." :
+                c < 99 ? "Les étoiles forment un disque à l'avant. L'horloge du vaisseau retarde sur celle de la Terre." :
+                         "Les étoiles sortent du spectre visible. Le rayonnement cosmologique forme un disque lumineux.";
         }
     }
 }

@@ -32,10 +32,10 @@ public struct AccelerationInfo
 
         label = scale switch
         {
-            AccelerationScale.Meters => $"{value:F2} m/s²",
-            AccelerationScale.G => $"{value:F2} g",
-            AccelerationScale.Kilometers => $"{value:F2} km/s²",
-            _ => $"{value:G3} ls/s²"
+            AccelerationScale.Meters => FrenchUI.Format($"{value:F2} m/s²"),
+            AccelerationScale.G => FrenchUI.Format($"{value:F2} g"),
+            AccelerationScale.Kilometers => FrenchUI.Format($"{value:F2} km/s²"),
+            _ => FrenchUI.Format($"{value:G3} s.l./s²")
         };
     }
 }

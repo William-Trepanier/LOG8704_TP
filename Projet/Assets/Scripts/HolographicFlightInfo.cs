@@ -62,7 +62,8 @@ public sealed class HolographicFlightInfo : MonoBehaviour
         float shimmer = 0.97f + 0.03f * Mathf.Sin(_elapsed * 2f);
         _opacity.alpha = fade * shimmer;
         float travel = Mathf.Repeat(_elapsed / _scanPeriod, 1f);
-        _scanline.anchoredPosition = new Vector2(0f, Mathf.Lerp(111f, -111f, travel));
+        float scanExtent = Mathf.Max(0f, _panel.rect.height * 0.5f - 14f);
+        _scanline.anchoredPosition = new Vector2(0f, Mathf.Lerp(scanExtent, -scanExtent, travel));
 
         _panel.GetWorldCorners(_corners);
         _leftProjection.SetPosition(0, origin - _mount.transform.right * 0.022f);

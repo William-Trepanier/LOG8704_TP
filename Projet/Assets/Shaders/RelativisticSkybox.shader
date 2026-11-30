@@ -63,6 +63,15 @@ SubShader {
         float _CmbFadeTemperature;
         float _MaxBoost;
         float _DopplerStrength;
+        // Runtime-only observer tilt. A zero default quaternion has the same
+        // effect as identity in RotateExteriorDirection, including editor previews.
+        float4 _ShipExteriorViewRotation;
+
+        float3 RotateExteriorDirection(float3 direction)
+        {
+            float3 q = _ShipExteriorViewRotation.xyz;
+            return direction + 2.0 * cross(q, cross(q, direction) + _ShipExteriorViewRotation.w * direction);
+        }
 
         float3 RotateAroundYInDegrees (float3 vertex, float degrees)
         {
@@ -125,7 +134,7 @@ SubShader {
 
         fixed4 frag (v2_f i) : SV_Target
         {
-            float3 pixeldir = normalize(i.worldDir);
+            float3 pixeldir = normalize(RotateExteriorDirection(i.worldDir));
             
             // Direction du mouvement. Si le mouvement est à 0 on prend simplement la direction forward (z positif)
             float3 movementDir = length(_Velocity.xyz) > 1e-5 ? normalize(_Velocity.xyz) : float3(0, 0, 1);

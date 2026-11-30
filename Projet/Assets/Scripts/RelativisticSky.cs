@@ -29,6 +29,24 @@ public class RelativisticSky : MonoBehaviour
     private static readonly int RapidityId = Shader.PropertyToID("_Rapidity");
     public Vector3 velocityDirection = Vector3.forward;
     private static readonly int VelId = Shader.PropertyToID("_Velocity");
+    private static readonly int ExteriorRotationId = Shader.PropertyToID("_ShipExteriorViewRotation");
+    private Quaternion _exteriorViewRotation = Quaternion.identity;
+
+    public void SetExteriorViewRotation(Quaternion rotation)
+    {
+        _exteriorViewRotation = rotation;
+        // A global shader value avoids editing the shared skybox material asset.
+        Shader.SetGlobalVector(ExteriorRotationId, new Vector4(rotation.x, rotation.y, rotation.z, rotation.w));
+        if (flashQuad != null && _materialPropertyBlock != null)
+        {
+            Vector3 direction = velocityDirection.sqrMagnitude > 1e-5f ? velocityDirection.normalized : Vector3.forward;
+            flashQuad.GetPropertyBlock(_materialPropertyBlock);
+            _materialPropertyBlock.SetVector(FlashDirId, Quaternion.Inverse(rotation) * direction);
+            flashQuad.SetPropertyBlock(_materialPropertyBlock);
+        }
+    }
+
+    private void OnDisable() => SetExteriorViewRotation(Quaternion.identity);
 
     /// <summary>
     /// Met à jour le matériel du skybox et l'affichage du flash d'éblouissement
@@ -41,7 +59,7 @@ public class RelativisticSky : MonoBehaviour
             : Vector3.forward;
         skyMaterial.SetVector(VelId, normalizedVelocityDir);
         skyMaterial.SetFloat(RapidityId, rapidity);
-        UpdateFlash(normalizedVelocityDir);
+        UpdateFlash(Quaternion.Inverse(_exteriorViewRotation) * normalizedVelocityDir);
     }
 
     /// <summary>

@@ -11349,6 +11349,7 @@ GameObject:
   - component: {fileID: 5796829221867874483}
   - component: {fileID: 5796829221867874482}
   - component: {fileID: 5796829221867874481}
+  - component: {fileID: 5796829221867874488}
   m_Layer: 0
   m_Name: CockpitEquipments_Joystick2-Handle
   m_TagString: Untagged
@@ -16419,6 +16420,25 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5766329564636644954}
   m_Mesh: {fileID: 4300052, guid: 660686678d5f55947881d7fe1a8292c1, type: 3}
+--- !u!114 &5796829221867874488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5766329564636644954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c3018d5a3ab4bbcb2cdf50e92602917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JoystickOnboarding
+  _grabbable: {fileID: 5796829221867874484}
+  _handle: {fileID: 5787485018304324450}
+  _cueShader: {fileID: 4800000, guid: b3dc947b9bb6a37478154fa5539d5ca5, type: 3}
+  _accent: {r: 0.12, g: 0.85, b: 1, a: 1}
+  _outlineWidth: 0.0018
+  _pulsePeriod: 1.8
+  _fadeDuration: 0.2
 --- !u!114 &5796829221867874481
 MonoBehaviour:
   m_ObjectHideFlags: 0

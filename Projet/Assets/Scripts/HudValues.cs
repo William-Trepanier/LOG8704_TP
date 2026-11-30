@@ -32,18 +32,17 @@ public class HudValues : MonoBehaviour
 
     private void Update()
     {
-        var ship = _ship.ShipTimeInfo;
-        var earth = _ship.EarthTimeInfo;
-        var dest = _ship.DestinationInfo;
-
         if (speed) speed.text = _ship.SpeedInfo.label;
-        if (shipTime) shipTime.text = ship.label;
-        if (earthTime) earthTime.text = earth.label;
-        if (elapsedShip) elapsedShip.text = new TimeInfo(_startShip, ship.seconds - _startShip).label;
+        if (shipTime) shipTime.text = _ship.ShipTimeInfo.label;
+        if (earthTime) earthTime.text = _ship.EarthTimeInfo.label;
+        if (elapsedShip) elapsedShip.text = new TimeInfo(_startShip, _ship.ShipTimeInfo.seconds - _startShip).label;
 
-        var progress = Mathf.Clamp01(dest.timeProgression);
-        if (progressFill) progressFill.fillAmount = progress;
-        if (progressText) progressText.text = FrenchUI.Percent(progress);
+        if (progressFill || progressText)
+        {
+            var progress = Mathf.Clamp01(_ship.DestinationInfo.timeProgression);
+            if (progressFill) progressFill.fillAmount = progress;
+            if (progressText) progressText.text = FrenchUI.Percent(progress);
+        }
 
         if (infoText)
         {

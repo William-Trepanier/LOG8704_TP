@@ -1,5 +1,8 @@
 using System;
 
+/// <summary>
+/// Information sur le temps qui peut être le temps écoulé ou l'heure réelle
+/// </summary>
 public class TimeInfo
 {
     public readonly double seconds;

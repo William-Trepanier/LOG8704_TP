@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// Contrôle le son du moteur du vaisseau selon la force du throttle.
+/// </summary>
 public class SpaceShipSound : MonoBehaviour
 {
     public AudioSource sound;

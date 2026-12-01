@@ -10,6 +10,9 @@ public enum ScaleSource
     TripProgress
 }
 
+/// <summary>
+/// Change la taille apparentre d'un objet pour donner l'illusion de rapprochement ou d'éloignement
+/// </summary>
 public class FakeDistanceScale : MonoBehaviour
 {
     public ScaleSource source = ScaleSource.Distance;
@@ -54,12 +57,20 @@ public class FakeDistanceScale : MonoBehaviour
         transform.localScale = Vector3.one * (float)newScale;
     }
 
+    /// <summary>
+    /// Retourne la taille selon la distance du vaisseau
+    /// </summary>
+    /// <returns></returns>
     private double GetDistanceScale()
     {
         var distanceLs = SpaceShipDistance.Get(DistanceScale.LightSeconds);
         return _scaleFactor / Math.Sqrt(distanceLs * distanceLs - actualRadius);
     }
     
+    /// <summary>
+    /// Retourne la taille contrôlé par le directeur
+    /// </summary>
+    /// <returns></returns>
     private double GetTripScale()
     {
         if (!_spaceShip || _initialScale <= 0) return _initialScale;

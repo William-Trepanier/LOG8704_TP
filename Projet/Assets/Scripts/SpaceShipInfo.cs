@@ -2,6 +2,9 @@ using System;
 using TMPro;
 using UnityEngine;
 
+/// <summary>
+/// Plusieurs informations sur le vaisseau affiché dans des éléments d'interfaces spécifiques
+/// </summary>
 public class SpaceShipInfo : MonoBehaviour
 {
     public TextMeshProUGUI distanceSun;

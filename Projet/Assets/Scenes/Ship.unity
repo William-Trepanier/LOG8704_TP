@@ -4962,7 +4962,7 @@ MonoBehaviour:
   _constraints:
     MinAngle:
       Constrain: 1
-      Value: 0
+      Value: -45
     MaxAngle:
       Constrain: 1
       Value: 45

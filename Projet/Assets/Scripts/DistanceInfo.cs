@@ -44,16 +44,33 @@ public struct DistanceInfo
     {
     }
 
+    /// <summary>
+    /// Retourne la valeur selon l'unité d'échelle demandé
+    /// </summary>
+    /// <param name="scale"></param>
+    /// <returns></returns>
     public double Get(DistanceScale scale)
     {
         return scale == _scale ? _distance : Convert(_distance, _scale, scale);
     }
     
+    /// <summary>
+    /// Convertie une distance d'une échelle à une autre
+    /// </summary>
+    /// <param name="distance"></param>
+    /// <param name="fromScale"></param>
+    /// <param name="toScale"></param>
+    /// <returns></returns>
     public static double Convert(double distance, DistanceScale fromScale, DistanceScale toScale)
     {
         return distance * GetMetersPerUnit(fromScale) / GetMetersPerUnit(toScale);
     }
 
+    /// <summary>
+    /// Transforme chaque unité en nombre de mètres
+    /// </summary>
+    /// <param name="unitScale"></param>
+    /// <returns></returns>
     private static double GetMetersPerUnit(DistanceScale unitScale)
     {
         return unitScale switch
@@ -67,6 +84,12 @@ public struct DistanceInfo
         };
     }
 
+    /// <summary>
+    /// Retourne un label pour afficher la distance avec le bon unité
+    /// </summary>
+    /// <param name="value"></param>
+    /// <param name="scale"></param>
+    /// <returns></returns>
     private static string GetLabel(double value, DistanceScale scale)
     {
         return scale switch

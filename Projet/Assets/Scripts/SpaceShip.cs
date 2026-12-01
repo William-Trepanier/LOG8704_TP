@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
-/// Controller de la navette spatiale
+/// Controle le vaisseau
 /// </summary>
 public class SpaceShip : MonoBehaviour
 {

@@ -42,12 +42,13 @@ public struct SpeedInfo
     {
         return speedScale == _scale ? _speed : FromRapidity(_rapidity, speedScale);
     }
-    
-    public static double Convert(double speed, SpeedScale fromScale, SpeedScale toScale)
-    {
-        return fromScale == toScale ? speed : FromRapidity(ToRapidity(speed, fromScale), toScale);
-    }
 
+    /// <summary>
+    /// Convertie la rapidity en échelle de vitesse spécifique
+    /// </summary>
+    /// <param name="rapidity"></param>
+    /// <param name="speedScale"></param>
+    /// <returns></returns>
     private static double FromRapidity(double rapidity, SpeedScale speedScale)
     {
         return speedScale switch
@@ -59,17 +60,12 @@ public struct SpeedInfo
         };
     }
 
-    private static double ToRapidity(double speed, SpeedScale speedScale)
-    {
-        return speedScale switch
-        {
-            SpeedScale.Meters => Math.Atanh(speed / Constants.LightSpeed),
-            SpeedScale.Kilometers => Math.Atanh(speed * Constants.KilometersToMeters / Constants.LightSpeed),
-            SpeedScale.Beta => Math.Atanh(speed / 100),
-            _ => 0.5 * Math.Log(2 * Constants.LightSpeed / speed - 1)
-        };
-    }
-
+    /// <summary>
+    /// Retourne un label de vitesse selon l'unité de scale
+    /// </summary>
+    /// <param name="value"></param>
+    /// <param name="speedScale"></param>
+    /// <returns></returns>
     private static string GetLabel(double value, SpeedScale speedScale)
     {
         return speedScale switch

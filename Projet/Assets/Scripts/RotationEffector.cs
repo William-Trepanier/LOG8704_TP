@@ -4,6 +4,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
+/// <summary>
+/// Lance des évènements lorsqu'un objet est tournée selon un axe spécifique entre deux axes spécifique.
+/// La valeur lancé par l'évèenement est entre minValue et maxValue qui représente le mouvement entre minAngle et maxAngle
+/// </summary>
 public class RotationEffector : MonoBehaviour
 {
     [Range(0, 360)] public float minAngle = 275f;
